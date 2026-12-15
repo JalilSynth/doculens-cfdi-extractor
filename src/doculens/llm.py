@@ -63,9 +63,10 @@ class LlmResult:
 
 
 def extract_with_claude(text: str, model: str = DEFAULT_MODEL, effort: str = "low", client=None) -> LlmResult:
-    import anthropic
+    if client is None:
+        import anthropic
 
-    client = client or anthropic.Anthropic()
+        client = anthropic.Anthropic()
     t0 = time.perf_counter()
     response = client.beta.messages.parse(
         model=model,
