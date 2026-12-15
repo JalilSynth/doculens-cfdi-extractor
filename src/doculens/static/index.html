@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocuLens · CFDI extraction demo</title>
+<style>
+  :root { --bg:#141414; --panel:#1d1d1d; --line:#2e2e2e; --text:#efefef; --muted:#9c9c9c; --accent:#338ced;
+          --ok:#0aac23; --bad:#eb6263; --warn:#d28e05; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  form { display:flex; gap:12px; flex-wrap:wrap; align-items:center; background:var(--panel);
+         border:1px solid var(--line); border-radius:10px; padding:16px; }
+  label.drop { flex:1 1 320px; border:1px dashed #555; border-radius:8px; padding:14px; cursor:pointer; color:var(--muted); }
+  label.drop.has { color: var(--text); border-color: var(--accent); }
+  input[type=file] { display:none; }
+  select, button { background:#262626; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:9px 12px; font:inherit; }
+  button { background:var(--accent); border-color:var(--accent); color:#fff; cursor:pointer; font-weight:600; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:20px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { padding:6px 4px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:500; }
+  td.v { font-family: ui-monospace, "SF Mono", Consolas, monospace; word-break: break-all; }
+  .tag { display:inline-block; font-size:12px; padding:1px 7px; border-radius:99px; border:1px solid var(--line); color:var(--muted); }
+  .ok::before { content:"✓ "; color:var(--ok); } .bad::before { content:"✗ "; color:var(--bad); }
+  .na { color: var(--muted); }
+  pre { background:#111; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:12px; max-height:360px; }
+  .meta { color:var(--muted); font-size:13px; margin-top:8px; }
+  .err { color: var(--bad); margin-top: 12px; }
+  .wide { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DocuLens</h1>
+  <p class="sub">Extracción de facturas CFDI en PDF, digitales o escaneadas. OpenCV + Tesseract + NER de spaCy + reglas con validación fiscal.</p>
+
+  <form id="f">
+    <label class="drop" id="drop">Elige o arrastra un PDF de factura
+      <input type="file" id="pdf" accept="application/pdf">
+    </label>
+    <select id="method" aria-label="Método">
+      <option value="hybrid">híbrido (NER + regex)</option>
+      <option value="ner">solo NER</option>
+      <option value="regex">solo regex</option>
+    </select>
+    <select id="pre" aria-label="Preprocesamiento">
+      <option value="true">con preprocesamiento</option>
+      <option value="false">sin preprocesamiento</option>
+    </select>
+    <button id="go" type="submit">Extraer</button>
+  </form>
+  <div id="error" class="err"></div>
+
+  <div class="grid" id="out" hidden>
+    <div class="card">
+      <h2>Campos</h2>
+      <table id="fields"></table>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="card">
+      <h2>Validaciones</h2>
+      <table id="checks"></table>
+    </div>
+    <div class="card wide">
+      <h2>Conceptos</h2>
+      <table id="conceptos"></table>
+    </div>
+    <div class="card wide">
+      <h2>JSON</h2>
+      <pre id="json"></pre>
+    </div>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pdf = $("pdf"), drop = $("drop");
+pdf.addEventListener("change", () => { if (pdf.files[0]) { drop.textContent = pdf.files[0].name; drop.classList.add("has"); drop.appendChild(pdf); } });
+drop.addEventListener("dragover", e => { e.preventDefault(); });
+drop.addEventListener("drop", e => { e.preventDefault(); pdf.files = e.dataTransfer.files; pdf.dispatchEvent(new Event("change")); });
+
+const LABELS = { rfc_emisor:"RFC emisor", rfc_receptor:"RFC receptor", uuid:"Folio fiscal (UUID)", fecha:"Fecha",
+                 subtotal:"Subtotal", iva:"IVA", total:"Total" };
+const CHECKS = { rfc_emisor_format:"Formato RFC emisor", rfc_emisor_check_digit:"Dígito verificador RFC emisor",
+                 rfc_receptor_format:"Formato RFC receptor", rfc_receptor_check_digit:"Dígito verificador RFC receptor",
+                 uuid_format:"Formato UUID", iva_is_16_percent:"IVA = 16 % del subtotal",
+                 total_equals_subtotal_plus_iva:"Total = subtotal + IVA", conceptos_sum_equals_subtotal:"Suma de conceptos = subtotal" };
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("error").textContent = "";
+  if (!pdf.files[0]) { $("error").textContent = "Primero elige un PDF."; return; }
+  const body = new FormData(); body.append("file", pdf.files[0]);
+  const q = new URLSearchParams({ method: $("method").value, preprocess: $("pre").value });
+  $("go").disabled = true; $("go").textContent = "Procesando…";
+  try {
+    const r = await fetch(`/extract?${q}`, { method: "POST", body });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || r.statusText);
+    render(data);
+  } catch (err) { $("error").textContent = err.message; }
+  finally { $("go").disabled = false; $("go").textContent = "Extraer"; }
+});
+
+function render(d) {
+  const f = d.fields, src = d.field_sources || {};
+  $("fields").innerHTML = "<tr><th>Campo</th><th>Valor</th><th>Fuente</th></tr>" + Object.entries(LABELS).map(([k, l]) =>
+    `<tr><td>${l}</td><td class="v">${f[k] == null ? '<span class="na">no encontrado</span>' : esc(f[k])}</td>` +
+    `<td>${src[k] ? `<span class="tag">${esc(src[k])}</span>` : ""}</td></tr>`).join("");
+  $("checks").innerHTML = Object.entries(CHECKS).map(([k, l]) => {
+    const v = d.validation[k];
+    return `<tr><td>${l}</td><td>${v == null ? '<span class="na">sin datos</span>' : `<span class="${v ? "ok" : "bad"}">${v ? "pasa" : "falla"}</span>`}</td></tr>`;
+  }).join("");
+  $("conceptos").innerHTML = "<tr><th>Descripción</th><th>Cant.</th><th>Valor unitario</th><th>Importe</th></tr>" +
+    (f.conceptos.length ? f.conceptos.map(c => `<tr><td>${esc(c.descripcion)}</td><td class="v">${esc(c.cantidad)}</td>` +
+      `<td class="v">${esc(c.valor_unitario)}</td><td class="v">${esc(c.importe)}</td></tr>`).join("")
+      : '<tr><td colspan="4" class="na">sin conceptos</td></tr>');
+  const conf = d.ocr_mean_confidence != null ? ` · confianza OCR ${d.ocr_mean_confidence}` : "";
+  const t = d.timings_ms || {};
+  $("meta").textContent = `Tipo: ${d.source} · método: ${d.method}${conf} · lectura ${t.read} ms, extracción ${t.extract} ms`;
+  $("json").textContent = JSON.stringify(d, null, 2);
+  $("out").hidden = false;
+}
+</script>
+</body>
+</html>

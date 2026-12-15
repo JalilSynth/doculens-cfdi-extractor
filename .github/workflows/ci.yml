@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-spa
+      - name: Install
+        run: |
+          pip install -e ".[dev]"
+          python -m spacy download es_core_news_md
+      - name: Lint
+        run: ruff check src scripts tests
+      - name: Tests
+        run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t doculens .
+      - name: Smoke test
+        run: |
+          docker run -d -p 8000:8000 --name dl doculens
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
+          curl -sf -F "file=@samples/digital_layout_A.pdf" "localhost:8000/extract" | python -m json.tool | head -20

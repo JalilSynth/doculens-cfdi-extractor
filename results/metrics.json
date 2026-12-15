@@ -1,0 +1,678 @@
+{
+  "n_invoices": 40,
+  "methods": {
+    "digital/regex": {
+      "all": {
+        "rfc_emisor": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "rfc_receptor": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "uuid": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "fecha": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "subtotal": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iva": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "total": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "conceptos": {
+          "tp": 121,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "_summary": {
+          "docs": 40,
+          "macro_f1": 1.0,
+          "doc_exact_match": 1.0
+        }
+      },
+      "seen_layouts_A_D": {
+        "docs": 32,
+        "macro_f1": 1.0,
+        "doc_exact_match": 1.0
+      },
+      "held_out_layout_E": {
+        "docs": 8,
+        "macro_f1": 1.0,
+        "doc_exact_match": 1.0
+      },
+      "extract_ms_per_doc": 0.5
+    },
+    "digital/ner": {
+      "all": {
+        "rfc_emisor": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "rfc_receptor": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "uuid": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.775,
+          "f1": 0.8732
+        },
+        "fecha": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 16,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        "subtotal": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iva": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889
+        },
+        "total": {
+          "tp": 32,
+          "fp": 8,
+          "fn": 8,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8
+        },
+        "conceptos": {
+          "tp": 121,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "_summary": {
+          "docs": 40,
+          "macro_f1": 0.914,
+          "doc_exact_match": 0.4
+        }
+      },
+      "seen_layouts_A_D": {
+        "docs": 32,
+        "macro_f1": 0.9643,
+        "doc_exact_match": 0.5
+      },
+      "held_out_layout_E": {
+        "docs": 8,
+        "macro_f1": 0.6167,
+        "doc_exact_match": 0.0
+      },
+      "extract_ms_per_doc": 54.9
+    },
+    "digital/hybrid": {
+      "all": {
+        "rfc_emisor": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "rfc_receptor": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "uuid": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "fecha": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "subtotal": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iva": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "total": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "conceptos": {
+          "tp": 121,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "_summary": {
+          "docs": 40,
+          "macro_f1": 1.0,
+          "doc_exact_match": 1.0
+        }
+      },
+      "seen_layouts_A_D": {
+        "docs": 32,
+        "macro_f1": 1.0,
+        "doc_exact_match": 1.0
+      },
+      "held_out_layout_E": {
+        "docs": 8,
+        "macro_f1": 1.0,
+        "doc_exact_match": 1.0
+      },
+      "extract_ms_per_doc": 15.4
+    },
+    "scanned/regex": {
+      "all": {
+        "rfc_emisor": {
+          "tp": 34,
+          "fp": 4,
+          "fn": 6,
+          "precision": 0.8947,
+          "recall": 0.85,
+          "f1": 0.8718
+        },
+        "rfc_receptor": {
+          "tp": 30,
+          "fp": 6,
+          "fn": 10,
+          "precision": 0.8333,
+          "recall": 0.75,
+          "f1": 0.7895
+        },
+        "uuid": {
+          "tp": 21,
+          "fp": 12,
+          "fn": 19,
+          "precision": 0.6364,
+          "recall": 0.525,
+          "f1": 0.5753
+        },
+        "fecha": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "subtotal": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iva": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "total": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "conceptos": {
+          "tp": 93,
+          "fp": 4,
+          "fn": 28,
+          "precision": 0.9588,
+          "recall": 0.7686,
+          "f1": 0.8532
+        },
+        "_summary": {
+          "docs": 40,
+          "macro_f1": 0.8862,
+          "doc_exact_match": 0.375
+        }
+      },
+      "seen_layouts_A_D": {
+        "docs": 32,
+        "macro_f1": 0.8774,
+        "doc_exact_match": 0.3438
+      },
+      "held_out_layout_E": {
+        "docs": 8,
+        "macro_f1": 0.9204,
+        "doc_exact_match": 0.5
+      },
+      "extract_ms_per_doc": 0.3
+    },
+    "scanned/ner": {
+      "all": {
+        "rfc_emisor": {
+          "tp": 35,
+          "fp": 2,
+          "fn": 5,
+          "precision": 0.9459,
+          "recall": 0.875,
+          "f1": 0.9091
+        },
+        "rfc_receptor": {
+          "tp": 33,
+          "fp": 4,
+          "fn": 7,
+          "precision": 0.8919,
+          "recall": 0.825,
+          "f1": 0.8571
+        },
+        "uuid": {
+          "tp": 16,
+          "fp": 10,
+          "fn": 24,
+          "precision": 0.6154,
+          "recall": 0.4,
+          "f1": 0.4848
+        },
+        "fecha": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 21,
+          "precision": 1.0,
+          "recall": 0.475,
+          "f1": 0.6441
+        },
+        "subtotal": {
+          "tp": 33,
+          "fp": 1,
+          "fn": 7,
+          "precision": 0.9706,
+          "recall": 0.825,
+          "f1": 0.8919
+        },
+        "iva": {
+          "tp": 31,
+          "fp": 1,
+          "fn": 9,
+          "precision": 0.9688,
+          "recall": 0.775,
+          "f1": 0.8611
+        },
+        "total": {
+          "tp": 31,
+          "fp": 9,
+          "fn": 9,
+          "precision": 0.775,
+          "recall": 0.775,
+          "f1": 0.775
+        },
+        "conceptos": {
+          "tp": 108,
+          "fp": 12,
+          "fn": 13,
+          "precision": 0.9,
+          "recall": 0.8926,
+          "f1": 0.8963
+        },
+        "_summary": {
+          "docs": 40,
+          "macro_f1": 0.7899,
+          "doc_exact_match": 0.125
+        }
+      },
+      "seen_layouts_A_D": {
+        "docs": 32,
+        "macro_f1": 0.8503,
+        "doc_exact_match": 0.1562
+      },
+      "held_out_layout_E": {
+        "docs": 8,
+        "macro_f1": 0.4531,
+        "doc_exact_match": 0.0
+      },
+      "extract_ms_per_doc": 14.2
+    },
+    "scanned/hybrid": {
+      "all": {
+        "rfc_emisor": {
+          "tp": 36,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.9231,
+          "recall": 0.9,
+          "f1": 0.9114
+        },
+        "rfc_receptor": {
+          "tp": 32,
+          "fp": 4,
+          "fn": 8,
+          "precision": 0.8889,
+          "recall": 0.8,
+          "f1": 0.8421
+        },
+        "uuid": {
+          "tp": 21,
+          "fp": 12,
+          "fn": 19,
+          "precision": 0.6364,
+          "recall": 0.525,
+          "f1": 0.5753
+        },
+        "fecha": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "subtotal": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iva": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "total": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "conceptos": {
+          "tp": 108,
+          "fp": 12,
+          "fn": 13,
+          "precision": 0.9,
+          "recall": 0.8926,
+          "f1": 0.8963
+        },
+        "_summary": {
+          "docs": 40,
+          "macro_f1": 0.9031,
+          "doc_exact_match": 0.375
+        }
+      },
+      "seen_layouts_A_D": {
+        "docs": 32,
+        "macro_f1": 0.8987,
+        "doc_exact_match": 0.3438
+      },
+      "held_out_layout_E": {
+        "docs": 8,
+        "macro_f1": 0.9214,
+        "doc_exact_match": 0.5
+      },
+      "extract_ms_per_doc": 17.7
+    }
+  },
+  "ablation": {
+    "none": {
+      "cer": 0.3301,
+      "ocr_confidence": 63.4,
+      "ocr_seconds_per_page": 1.45,
+      "hybrid_macro_f1": 0.731,
+      "hybrid_doc_exact_match": 0.325,
+      "field_f1": {
+        "rfc_emisor": 0.6377,
+        "rfc_receptor": 0.7429,
+        "uuid": 0.5397,
+        "fecha": 0.8169,
+        "subtotal": 0.8406,
+        "iva": 0.8,
+        "total": 0.7778,
+        "conceptos": 0.6923
+      }
+    },
+    "deskew": {
+      "cer": 0.3047,
+      "ocr_confidence": 63.4,
+      "ocr_seconds_per_page": 1.5,
+      "hybrid_macro_f1": 0.765,
+      "hybrid_doc_exact_match": 0.4,
+      "field_f1": {
+        "rfc_emisor": 0.6667,
+        "rfc_receptor": 0.697,
+        "uuid": 0.7164,
+        "fecha": 0.8286,
+        "subtotal": 0.8286,
+        "iva": 0.8286,
+        "total": 0.8451,
+        "conceptos": 0.7087
+      }
+    },
+    "deskew+denoise": {
+      "cer": 0.2817,
+      "ocr_confidence": 72.55,
+      "ocr_seconds_per_page": 1.46,
+      "hybrid_macro_f1": 0.791,
+      "hybrid_doc_exact_match": 0.3,
+      "field_f1": {
+        "rfc_emisor": 0.7246,
+        "rfc_receptor": 0.697,
+        "uuid": 0.5714,
+        "fecha": 0.8919,
+        "subtotal": 0.8767,
+        "iva": 0.8767,
+        "total": 0.9067,
+        "conceptos": 0.7826
+      }
+    },
+    "deskew+denoise+flatten": {
+      "cer": 0.1143,
+      "ocr_confidence": 72.64,
+      "ocr_seconds_per_page": 1.75,
+      "hybrid_macro_f1": 0.8867,
+      "hybrid_doc_exact_match": 0.35,
+      "field_f1": {
+        "rfc_emisor": 0.7778,
+        "rfc_receptor": 0.8158,
+        "uuid": 0.5946,
+        "fecha": 1.0,
+        "subtotal": 1.0,
+        "iva": 1.0,
+        "total": 1.0,
+        "conceptos": 0.9053
+      }
+    },
+    "default": {
+      "cer": 0.1012,
+      "ocr_confidence": 74.02,
+      "ocr_seconds_per_page": 1.61,
+      "hybrid_macro_f1": 0.9031,
+      "hybrid_doc_exact_match": 0.375,
+      "field_f1": {
+        "rfc_emisor": 0.9114,
+        "rfc_receptor": 0.8421,
+        "uuid": 0.5753,
+        "fecha": 1.0,
+        "subtotal": 1.0,
+        "iva": 1.0,
+        "total": 1.0,
+        "conceptos": 0.8963
+      }
+    },
+    "default+otsu": {
+      "cer": 0.2131,
+      "ocr_confidence": 61.75,
+      "ocr_seconds_per_page": 1.17,
+      "hybrid_macro_f1": 0.7286,
+      "hybrid_doc_exact_match": 0.225,
+      "field_f1": {
+        "rfc_emisor": 0.7436,
+        "rfc_receptor": 0.6757,
+        "uuid": 0.3934,
+        "fecha": 0.9211,
+        "subtotal": 0.8493,
+        "iva": 0.8571,
+        "total": 0.7792,
+        "conceptos": 0.6094
+      }
+    },
+    "default+adaptive": {
+      "cer": 0.4831,
+      "ocr_confidence": 41.68,
+      "ocr_seconds_per_page": 1.37,
+      "hybrid_macro_f1": 0.4553,
+      "hybrid_doc_exact_match": 0.0,
+      "field_f1": {
+        "rfc_emisor": 0.4058,
+        "rfc_receptor": 0.3871,
+        "uuid": 0.1224,
+        "fecha": 0.6571,
+        "subtotal": 0.5714,
+        "iva": 0.5797,
+        "total": 0.6269,
+        "conceptos": 0.2917
+      }
+    },
+    "default+upscale": {
+      "cer": 0.2018,
+      "ocr_confidence": 67.7,
+      "ocr_seconds_per_page": 2.79,
+      "hybrid_macro_f1": 0.8156,
+      "hybrid_doc_exact_match": 0.35,
+      "field_f1": {
+        "rfc_emisor": 0.7467,
+        "rfc_receptor": 0.7778,
+        "uuid": 0.6567,
+        "fecha": 0.9067,
+        "subtotal": 0.9091,
+        "iva": 0.9351,
+        "total": 0.9231,
+        "conceptos": 0.6697
+      }
+    }
+  },
+  "by_severity": {
+    "low": {
+      "docs": 13,
+      "macro_f1": 0.9413,
+      "doc_exact_match": 0.5385
+    },
+    "medium": {
+      "docs": 13,
+      "macro_f1": 0.9018,
+      "doc_exact_match": 0.3846
+    },
+    "high": {
+      "docs": 14,
+      "macro_f1": 0.8711,
+      "doc_exact_match": 0.2143
+    },
+    "thresholds": [
+      0.371,
+      0.612
+    ]
+  },
+  "latency_ms_end_to_end": {
+    "digital": {
+      "median": 24.3,
+      "p90": 32.0
+    },
+    "scanned": {
+      "median": 1747.1,
+      "p90": 2934.7
+    }
+  }
+}

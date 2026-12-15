@@ -1,0 +1,144 @@
+{
+  "digital_layout_A": {
+    "doc_id": "ev0000",
+    "layout": "A",
+    "rfc_emisor": "LTF891028TE5",
+    "rfc_receptor": "OCAU9312071L3",
+    "uuid": "382FC78C-F132-4ADF-989B-AFF1D7AB0AAE",
+    "fecha": "2026-05-12",
+    "subtotal": "19345.75",
+    "iva": "3095.32",
+    "total": "22441.07",
+    "conceptos": [
+      {
+        "descripcion": "Cafe molido de altura bolsa 1 kg",
+        "cantidad": "25",
+        "valor_unitario": "773.83",
+        "importe": "19345.75"
+      }
+    ]
+  },
+  "digital_layout_E": {
+    "doc_id": "ev0004",
+    "layout": "E",
+    "rfc_emisor": "SXNT780409RX6",
+    "rfc_receptor": "PXYJ170925Q94",
+    "uuid": "4E25C316-BCC6-4BE9-99C0-EB6FBFE44A22",
+    "fecha": "2025-09-06",
+    "subtotal": "6524.80",
+    "iva": "1043.97",
+    "total": "7568.77",
+    "conceptos": [
+      {
+        "descripcion": "Mantenimiento correctivo de vehiculo utilitario",
+        "cantidad": "5",
+        "valor_unitario": "328.97",
+        "importe": "1644.85"
+      },
+      {
+        "descripcion": "Silla ergonomica de oficina",
+        "cantidad": "2",
+        "valor_unitario": "357.51",
+        "importe": "715.02"
+      },
+      {
+        "descripcion": "Auditoria de seguridad informatica",
+        "cantidad": "5",
+        "valor_unitario": "553.04",
+        "importe": "2765.20"
+      },
+      {
+        "descripcion": "Servicio de limpieza de oficinas",
+        "cantidad": "4",
+        "valor_unitario": "134.70",
+        "importe": "538.80"
+      },
+      {
+        "descripcion": "Diseno de identidad corporativa",
+        "cantidad": "1",
+        "valor_unitario": "860.93",
+        "importe": "860.93"
+      }
+    ]
+  },
+  "scanned_layout_B": {
+    "doc_id": "ev0001",
+    "layout": "B",
+    "rfc_emisor": "GJS8905061H1",
+    "rfc_receptor": "AOBY770628A13",
+    "uuid": "796E8291-2F39-47E1-99EA-3C6331483612",
+    "fecha": "2026-05-25",
+    "subtotal": "60911.94",
+    "iva": "9745.91",
+    "total": "70657.85",
+    "conceptos": [
+      {
+        "descripcion": "Cafe molido de altura bolsa 1 kg",
+        "cantidad": "12",
+        "valor_unitario": "513.33",
+        "importe": "6159.96"
+      },
+      {
+        "descripcion": "Toner para impresora laser negro",
+        "cantidad": "1",
+        "valor_unitario": "34038.05",
+        "importe": "34038.05"
+      },
+      {
+        "descripcion": "Hospedaje de servidor en la nube",
+        "cantidad": "1",
+        "valor_unitario": "20419.51",
+        "importe": "20419.51"
+      },
+      {
+        "descripcion": "Suscripcion a plataforma de analitica",
+        "cantidad": "3",
+        "valor_unitario": "98.14",
+        "importe": "294.42"
+      }
+    ]
+  },
+  "scanned_layout_D": {
+    "doc_id": "ev0003",
+    "layout": "D",
+    "rfc_emisor": "LHV650214UN1",
+    "rfc_receptor": "MVFF900601TI0",
+    "uuid": "B9CEFD31-978F-410C-804D-C3B02C227435",
+    "fecha": "2025-03-20",
+    "subtotal": "264098.77",
+    "iva": "42255.80",
+    "total": "306354.57",
+    "conceptos": [
+      {
+        "descripcion": "Servicio de mensajeria y paqueteria",
+        "cantidad": "1",
+        "valor_unitario": "63.54",
+        "importe": "63.54"
+      },
+      {
+        "descripcion": "Impresion de folletos a color",
+        "cantidad": "3",
+        "valor_unitario": "33475.73",
+        "importe": "100427.19"
+      },
+      {
+        "descripcion": "Servicio de limpieza de oficinas",
+        "cantidad": "1",
+        "valor_unitario": "3729.73",
+        "importe": "3729.73"
+      },
+      {
+        "descripcion": "Mantenimiento preventivo de aire acondicionado",
+        "cantidad": "10",
+        "valor_unitario": "13466.02",
+        "importe": "134660.20"
+      },
+      {
+        "descripcion": "Lampara LED de techo 40 W",
+        "cantidad": "1",
+        "valor_unitario": "25218.11",
+        "importe": "25218.11"
+      }
+    ]
+  }
+}
